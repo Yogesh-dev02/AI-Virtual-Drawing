@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10141e">
+<meta name="description" content="Draw in the air using AI-powered hand tracking. A computer vision project by Yogesh Srivastava.">
+<title>AirCanvas — AI Virtual Drawing | Yogesh Srivastava</title>
+<link rel="canonical" href="https://yogesh-dev02.github.io/AI-Virtual-Drawing/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="AirCanvas — AI Virtual Drawing">
+<meta property="og:description" content="Create digital artwork in the air using live AI hand tracking.">
+<meta property="og:url" content="https://yogesh-dev02.github.io/AI-Virtual-Drawing/">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><div class="logo" aria-hidden="true">✳</div><div><h1>AirCanvas<span>.</span></h1><p>AI virtual drawing studio</p></div></div>
+  <div class="header-right"><span class="status-chip"><i id="connectionDot"></i><span id="connectionText">Mouse mode</span></span><button id="export" class="primary">↓ <span>Export PNG</span></button></div>
+</header>
+<main class="workspace">
+  <aside class="sidebar" aria-label="Drawing controls">
+    <div class="section-title"><h2>Drawing tools</h2></div>
+    <div class="tool-grid"><button class="tool active" id="pen" aria-pressed="true"><span>✎</span>Pen</button><button class="tool" id="eraser" aria-pressed="false"><span>◩</span>Eraser</button></div>
+    <div class="group"><div class="labelrow"><label for="customColor">Ink color</label><span id="colorCode">#182338</span></div>
+      <div id="palette" class="palette" aria-label="Ink colors"></div>
+      <label class="custom-color"><input type="color" id="customColor" value="#182338"><span>Custom color</span></label>
+    </div>
+    <div class="group"><div class="labelrow"><label for="brush">Brush size</label><output id="brushValue" for="brush">8 px</output></div><input type="range" id="brush" min="2" max="60" value="8"><div class="brush-sample"><i id="brushDot"></i></div></div>
+    <div class="group"><div class="labelrow"><label for="paper">Canvas background</label></div><select id="paper"><option value="#ffffff">White</option><option value="#f5e9d6">Warm paper</option><option value="#111827">Midnight</option></select></div>
+    <div class="group"><h3>History</h3><div class="tool-grid"><button id="undo" title="Undo (Ctrl+Z)" disabled>↶ Undo</button><button id="redo" title="Redo (Ctrl+Shift+Z)" disabled>↷ Redo</button></div><button id="clear" class="muted full" disabled>Clear canvas</button></div>
+    <div class="sidebar-bottom"><div class="smallmark">YS</div><div><strong>Yogesh Srivastava</strong><p>Computer vision project</p></div></div>
+  </aside>
+  <section class="studio" aria-label="Drawing workspace">
+    <div class="studio-heading"><div><h2>Drawing canvas</h2><p id="instruction">Click and drag to draw, or start your camera to draw in the air.</p></div><div class="size">1200 × 800</div></div>
+    <div class="canvas-frame">
+      <div class="canvas-surface" id="surface"><canvas id="drawing" width="1200" height="800" aria-label="Drawing canvas"></canvas><div class="empty-state" id="empty"><div class="empty-icon">✳</div><strong>Your blank canvas awaits.</strong><span>Draw with your mouse or pinch your fingers<br>when the camera is enabled.</span></div><div id="cursor" class="cursor" hidden></div></div>
+    </div>
+    <div class="canvas-footer"><span><i id="gestureDot" class="indicator"></i><span id="gestureStatus" role="status">Ready to draw</span></span><span id="strokeCount">0 marks</span></div>
+    <div class="bottom-note"><span>⌘ / Ctrl + Z to undo</span><span>Ctrl + Shift + Z to redo</span><span>PNG export excludes camera footage.</span></div>
+  </section>
+  <aside class="camera-panel" aria-label="Hand tracking">
+    <div class="section-title"><h2>Hand tracking</h2><span class="live-label" id="liveLabel">OFF</span></div>
+    <div id="preview" class="preview"><video id="video" playsinline muted autoplay></video><canvas id="landmarks" width="640" height="480"></canvas><div class="camera-placeholder" id="placeholder"><div class="camera-icon" aria-hidden="true">◉</div><strong>Camera is off</strong><span>Enable to track your hand</span></div></div>
+    <button id="camera" class="primary full">Start camera</button>
+    <p class="message" id="cameraMessage" role="status">Allow camera access when prompted. Tracking runs on your device.</p>
+    <div class="group help"><h3>Gesture guide</h3>
+      <div class="gesture"><div class="gesture-icon">☝</div><div><strong>Move</strong><p>Point your index finger and move your hand.</p></div></div>
+      <div class="gesture"><div class="gesture-icon">🤏</div><div><strong>Draw / erase</strong><p>Pinch thumb and index finger to use the selected tool.</p></div></div>
+      <div class="gesture"><div class="gesture-icon">✋</div><div><strong>Stop</strong><p>Release the pinch to lift the pen.</p></div></div>
+    </div>
+    <div class="local-note"><span class="lock-icon">◈</span><div><strong>Private by design</strong><p>Camera frames stay in your browser. Internet is needed to load the AI model.</p></div></div>
+  </aside>
+</main>
+<footer class="page-footer">AirCanvas · Built with HTML, CSS, JavaScript &amp; MediaPipe</footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>
